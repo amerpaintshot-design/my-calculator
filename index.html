@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Work Zone Taper Calculator</title>
+    <style>
+        body { font-family: sans-serif; background: #222; color: white; text-align: center; padding: 20px; }
+        .calc-box { background: #333; border: 4px solid #ff8c00; padding: 20px; border-radius: 15px; display: inline-block; }
+        input { padding: 10px; margin: 10px; width: 80px; border-radius: 5px; border: none; }
+        button { background: #ff8c00; color: black; padding: 10px 20px; font-weight: bold; border: none; cursor: pointer; border-radius: 5px; }
+        .result { margin-top: 20px; font-size: 1.2em; color: #ff8c00; }
+        .legal { margin-top: 50px; font-size: 12px; color: #888; border-top: 1px solid #444; padding-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="calc-box">
+        <h1>🚧 Work Zone Calculator</h1>
+        <p>Speed Limit (MPH): <input type="number" id="speed" value="45"></p>
+        <p>Lane Width (Feet): <input type="number" id="width" value="12"></p>
+        <button onclick="calculate()">CALCULATE TAPER</button>
+        <div class="result" id="output"></div>
+
+        <div class="legal">
+            <h3>FAQ & Privacy</h3>
+            <p>Formula: L=WS (for 45+ MPH). For safety, always check local DOT manuals.</p>
+            <p>Privacy: We do not collect data. Ads by Google AdSense.</p>
+            <p>Contact: support@workzonecalc.com</p>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            let s = document.getElementById('speed').value;
+            let w = document.getElementById('width').value;
+            let l = s >= 45 ? (w * s) : (w * Math.pow(s, 2)) / 60;
+            document.getElementById('output').innerHTML = "Required Taper Length: <b>" + Math.round(l) + " Feet</b>";
+        }
+    </script>
+</body>
+</html
